@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
 import Image from "next/image";
-import { Sparkles, Globe, Palette, TrendingUp, ShoppingCart, Cloud, Wrench, ArrowRight, CheckCircle, Star, Zap, Cpu, Rocket, ArrowUpRight, CreditCard, Calculator, type LucideIcon } from "lucide-react";
+import { Sparkles, Globe, Palette, TrendingUp, ShoppingCart, Cloud, Wrench, ArrowRight, CheckCircle, Star, Zap, Cpu, Rocket, ArrowUpRight, CreditCard, Calculator, Bot, Headphones, LayoutDashboard, MessageCircle, Smartphone, Lock, BrainCircuit, Repeat, type LucideIcon } from "lucide-react";
 import PaymentLogos from "@/components/home/PaymentLogos";
 import HeroMarquee from "@/components/home/HeroMarquee";
 import AIShowcase from "@/components/home/AIShowcase";
@@ -18,6 +18,16 @@ import { FAQS } from "@/lib/faq";
 const ICON_MAP: Record<string, LucideIcon> = {
   '🌐': Globe, '🛒': ShoppingCart, '🎨': Palette, '📈': TrendingUp, '☁️': Cloud, '🔧': Wrench,
   globe: Globe, 'shopping-cart': ShoppingCart, palette: Palette, 'trending-up': TrendingUp, cloud: Cloud, wrench: Wrench,
+};
+
+// Neural OS icon voice — emoji strings that arrive from the DB render as lucide
+// icons instead of system emoji, so the whole homepage speaks one icon language.
+// ♾️ maps to Repeat (lucide also exports `Infinity`, which shadows the JS global
+// — Repeat avoids the import collision and still reads as "revisions/loops").
+const PREMIUM_ICON_MAP: Record<string, LucideIcon> = {
+  '🛒': ShoppingCart, '📊': LayoutDashboard, '💳': CreditCard, '🤖': Bot,
+  '🎧': Headphones, '♾️': Repeat, '🧠': BrainCircuit, '🔒': Lock,
+  '📱': Smartphone, '💬': MessageCircle, '🚀': Rocket, '📈': TrendingUp, '⚡': Zap,
 };
 
 const FALLBACK_SLIDES = [
@@ -50,12 +60,12 @@ const DEFAULT_FEATURES = [
 ];
 
 const DEFAULT_PREMIUM = [
-  { icon: '🛒', title: 'Custom E-Commerce / AI Web App', description: 'Online stores, AI-powered apps, and custom platforms built around your exact business needs.' },
-  { icon: '📊', title: 'Full Admin Dashboard', description: 'Manage products, services, content, leads, and settings from your own private control panel.' },
-  { icon: '💳', title: 'Payment Gateway Integration', description: 'Accept KBZPay, AYA Pay, Wave, bank transfer, or international gateways — securely integrated.' },
-  { icon: '🤖', title: 'AI Chatbot / Smart Features', description: '24/7 AI assistant, smart search, and automation built into your website to capture every lead.' },
-  { icon: '🎧', title: 'Priority Support', description: 'You get fast, direct support — we respond within 24 hours, every time.' },
-  { icon: '♾️', title: 'Revisions Within Scope', description: 'Revisions covered within the approved project scope — so you stay in control without surprise costs.' },
+  { icon: ShoppingCart, title: 'Custom E-Commerce / AI Web App', description: 'Online stores, AI-powered apps, and custom platforms built around your exact business needs.' },
+  { icon: LayoutDashboard, title: 'Full Admin Dashboard', description: 'Manage products, services, content, leads, and settings from your own private control panel.' },
+  { icon: CreditCard, title: 'Payment Gateway Integration', description: 'Accept KBZPay, AYA Pay, Wave, bank transfer, or international gateways — securely integrated.' },
+  { icon: Bot, title: 'AI Chatbot / Smart Features', description: '24/7 AI assistant, smart search, and automation built into your website to capture every lead.' },
+  { icon: Headphones, title: 'Priority Support', description: 'You get fast, direct support — we respond within 24 hours, every time.' },
+  { icon: Repeat, title: 'Revisions Within Scope', description: 'Revisions covered within the approved project scope — so you stay in control without surprise costs.' },
 ];
 
 const DEFAULT_TESTIMONIALS = [
@@ -78,6 +88,19 @@ function SpotlightCard({ children, className = "", style }: { children: React.Re
       {children}
     </div>
   );
+}
+
+// Renders an icon value that is either a lucide component (defaults above) or a
+// string from the DB (emoji / icon key) — strings resolve through ICON_MAP /
+// PREMIUM_ICON_MAP so the UI keeps one consistent icon voice and only falls
+// back to the raw emoji when the key is unknown.
+function DbIcon({ v, size = 24 }: { v: any; size?: number }) {
+  if (typeof v === 'string') {
+    const C = ICON_MAP[v] || PREMIUM_ICON_MAP[v];
+    if (C) return <C size={size} />;
+    return <span style={{ fontSize: size - 4 }}>{v}</span>;
+  }
+  return <>{v}</>;
 }
 
 interface HomeData {
@@ -205,7 +228,7 @@ export default function HomeClient({ initialData }: { initialData: HomeData }) {
                 <div key={i} style={{ transitionDelay: `${i * 60}ms` }} className="scroll-reveal">
                 <div className="group bg-white border border-slate-200 rounded-2xl p-7 hover:shadow-xl hover:shadow-blue/10 hover:-translate-y-1 transition-all duration-300 relative overflow-hidden h-full">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-blue/10 to-cyan/10 rounded-bl-[100%] opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue to-cyan flex items-center justify-center text-white mb-5 shadow-lg shadow-blue/20"><span className="text-xl">{f.icon}</span></div>
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue to-cyan flex items-center justify-center text-white mb-5 shadow-lg shadow-blue/20"><DbIcon v={f.icon} size={22} /></div>
                   <h3 className="font-bold text-navy mb-2 card-hover-title">{f.title}</h3>
                   <p className="text-sm text-slate-500 leading-relaxed">{f.description}</p>
                 </div>
@@ -281,7 +304,7 @@ export default function HomeClient({ initialData }: { initialData: HomeData }) {
               {features.map((f, i) => (
                 <SpotlightCard key={i} style={{ transitionDelay: `${i * 70}ms` }} className="scroll-reveal glass-light p-8 text-center rounded-3xl holo-border group">
                   <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue to-cyan flex items-center justify-center text-white mx-auto mb-5 shadow-lg shadow-blue/20 group-hover:scale-110 transition-transform duration-300">
-                    {typeof f.icon === 'string' ? <span className="text-2xl">{f.icon}</span> : f.icon}
+                    <DbIcon v={f.icon} size={28} />
                   </div>
                   <h3 className="font-bold text-navy mb-2 text-lg group-hover:text-blue transition card-hover-title">{f.title}</h3>
                   <p className="text-sm text-slate-500 leading-relaxed">{f.desc}</p>
