@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { ArrowRight } from "lucide-react";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+
+/* Neural OS type system — self-hosted via next/font (CSP-safe, zero CLS):
+   Inter = body, Space Grotesk = display/headlines, JetBrains Mono = AI/code. */
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jbmono", display: "swap" });
 import ScrollToTop from "@/components/ScrollToTop";
 import CookieConsent from "@/components/CookieConsent";
 import ChatWidgetLoader from "@/components/ChatWidgetLoader";
@@ -148,7 +155,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     ],
   };
   return (
-    <html lang="en" className={isAdmin ? "light" : undefined} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}${isAdmin ? " light" : ""}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Theme no-flash: the site is dark by default, so the only class that
             ever needs applying before paint is the visitor's saved LIGHT opt-in.
