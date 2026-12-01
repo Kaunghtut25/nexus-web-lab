@@ -17,10 +17,10 @@
   --light: #05060E;       /* was pale blue — now deep space base */
   --slate: #8FA0B8;
   color-scheme: dark;
-  /* futuristic accent spectrum */
-  --nx-cyan: #22D3EE;
+  /* futuristic accent spectrum — Neural OS phase 3: electric cyan + violet */
+  --nx-cyan: #00E5FF;
   --nx-blue: #60A5FA;
-  --nx-violet: #A78BFA;
+  --nx-violet: #8B5CF6;
   --nx-magenta: #F472B6;
   --nx-panel: #0A0F1E;
   --nx-panel-raised: #0D1424;
@@ -53,7 +53,7 @@
 
 body {
   background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(34,211,238,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(0,229,255,0.10) 0%, transparent 60%),
     radial-gradient(ellipse 60% 45% at 85% 15%, rgba(139,92,246,0.10) 0%, transparent 60%),
     radial-gradient(ellipse 80% 60% at 50% 105%, rgba(244,114,182,0.05) 0%, transparent 60%),
     var(--light);
@@ -104,14 +104,14 @@ h1, h2, h3, .font-display {
 
 /* ===== Design System ===== */
 .gradient-text {
-  background: linear-gradient(135deg, #22D3EE, #60A5FA 45%, #A78BFA);
+  background: linear-gradient(135deg, #00E5FF, #6366F1 45%, #8B5CF6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .gradient-btn {
   /* Holographic spectrum + hairline ring — the 2030 primary action */
-  background: linear-gradient(135deg, #0891B2, #2563EB 48%, #7C3AED);
+  background: linear-gradient(135deg, #06B6D4, #4F46E5 48%, #7C3AED);
   color: white;
   font-weight: 600;
   padding: 12px 28px;
@@ -121,10 +121,10 @@ h1, h2, h3, .font-display {
   justify-content: center;
   gap: 8px;
   transition: all 0.3s ease;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 2px 14px rgba(34,211,238,0.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 2px 14px rgba(0,229,255,0.28);
 }
-.gradient-btn:hover { 
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 8px 30px rgba(34,211,238,0.45);
+.gradient-btn:hover {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2), 0 8px 30px rgba(0,229,255,0.5);
   transform: translateY(-2px);
 }
 .gradient-btn-outline {
@@ -147,7 +147,7 @@ h1, h2, h3, .font-display {
 .accent-bar {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #3B82F6, #06B6D4, #8B5CF6);
+  background: linear-gradient(90deg, #00E5FF, #6366F1, #8B5CF6);
   width: 60px;
 }
 .section-heading {
@@ -166,8 +166,8 @@ h1, h2, h3, .font-display {
   overflow: hidden;
   transition: all 0.3s ease;
 }
-.card:hover { 
-  box-shadow: 0 8px 30px rgba(15,23,42,0.08); 
+.card:hover {
+  box-shadow: 0 8px 30px rgba(15,23,42,0.08);
   transform: translateY(-3px);
   border-color: #CBD5E1;
 }
@@ -183,13 +183,13 @@ h1, h2, h3, .font-display {
 
 /* Hero Patterns */
 .hero-pattern {
-  background-image: 
+  background-image:
     radial-gradient(circle at 20% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(6,182,212,0.1) 0%, transparent 50%),
     radial-gradient(circle at 50% 80%, rgba(139,92,246,0.08) 0%, transparent 50%);
 }
 .hero-grid {
-  background-image: 
+  background-image:
     linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
   background-size: 60px 60px;
@@ -323,7 +323,7 @@ h1, h2, h3, .font-display {
 
 /* Glow text */
 .glow-text {
-  text-shadow: 0 0 20px rgba(255,255,255,0.55), 0 0 40px rgba(34,211,238,0.55), 0 0 80px rgba(96,165,250,0.45), 0 0 120px rgba(52,211,153,0.3);
+  text-shadow: 0 0 20px rgba(255,255,255,0.55), 0 0 40px rgba(0,229,255,0.55), 0 0 80px rgba(96,165,250,0.45), 0 0 120px rgba(52,211,153,0.3);
 }
 
 /* Glow border on hover */
@@ -354,7 +354,7 @@ h1, h2, h3, .font-display {
 /* Gradient mesh background — soft aurora over deep space */
 .mesh-bg {
   background:
-    radial-gradient(circle at 15% 15%, rgba(34,211,238,0.07) 0%, transparent 40%),
+    radial-gradient(circle at 15% 15%, rgba(0,229,255,0.07) 0%, transparent 40%),
     radial-gradient(circle at 85% 30%, rgba(139,92,246,0.07) 0%, transparent 40%),
     radial-gradient(circle at 50% 80%, rgba(244,114,182,0.04) 0%, transparent 40%),
     var(--light);
@@ -370,7 +370,7 @@ h1, h2, h3, .font-display {
 /* Header strip — near-black glass with an aurora undercurrent */
 .mesh-bg-header {
   background:
-    radial-gradient(circle at 12% 30%, rgba(34,211,238,0.16) 0%, transparent 45%),
+    radial-gradient(circle at 12% 30%, rgba(0,229,255,0.16) 0%, transparent 45%),
     radial-gradient(circle at 85% 20%, rgba(139,92,246,0.18) 0%, transparent 40%),
     linear-gradient(180deg, #0A0F1E 0%, #05060E 100%);
 }
@@ -384,7 +384,7 @@ h1, h2, h3, .font-display {
 
 /* Animated gradient text */
 .gradient-text-animated {
-  background: linear-gradient(90deg, #3B82F6, #06B6D4, #8B5CF6, #3B82F6);
+  background: linear-gradient(90deg, #00E5FF, #6366F1, #8B5CF6, #00E5FF);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -425,7 +425,7 @@ h1, h2, h3, .font-display {
 /* Neon button */
 .neon-btn {
   position: relative;
-  background: linear-gradient(135deg, #0891B2, #2563EB 48%, #7C3AED);
+  background: linear-gradient(135deg, #06B6D4, #4F46E5 48%, #7C3AED);
   color: white;
   font-weight: 700;
   padding: 16px 36px;
@@ -434,10 +434,10 @@ h1, h2, h3, .font-display {
   align-items: center;
   gap: 8px;
   transition: all 0.3s;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 0 30px rgba(34,211,238,0.4), 0 0 80px rgba(139,92,246,0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 0 30px rgba(0,229,255,0.42), 0 0 80px rgba(139,92,246,0.22);
 }
 .neon-btn:hover {
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 0 50px rgba(34,211,238,0.6), 0 0 120px rgba(139,92,246,0.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22), 0 0 50px rgba(0,229,255,0.65), 0 0 120px rgba(139,92,246,0.35);
   transform: translateY(-2px);
 }
 
@@ -599,7 +599,7 @@ h1, h2, h3, .font-display {
 
 /* Green-blue auto bright text */
 .text-slide {
-  background: linear-gradient(90deg, #34D399, #22D3EE, #60A5FA, #34D399);
+  background: linear-gradient(90deg, #34D399, #00E5FF, #60A5FA, #34D399);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -792,7 +792,7 @@ button, a, input, select, textarea, [role="button"] {
 }
 :root:not(.light) .section-light { background: #080D18; }
 :root:not(.light) .section-white { background: #05060E; }
-:root:not(.light) .tag { background: rgba(34,211,238,0.12); }
+:root:not(.light) .tag { background: rgba(0,229,255,0.12); }
 :root:not(.light) .gradient-btn-outline {
   color: #7DD3FC;
   border-color: rgba(56,189,248,0.6);
@@ -800,12 +800,12 @@ button, a, input, select, textarea, [role="button"] {
 :root:not(.light) .gradient-btn-outline:hover {
   background: rgba(56,189,248,0.15);
   color: #E0F2FE;
-  box-shadow: 0 4px 18px rgba(34,211,238,0.25);
+  box-shadow: 0 4px 18px rgba(0,229,255,0.25);
 }
 :root:not(.light) .admin-sidebar-link { color: #8FA0B8; }
 :root:not(.light) .admin-sidebar-link:hover,
 :root:not(.light) .admin-sidebar-link.active {
-  background: rgba(34,211,238,0.1);
+  background: rgba(0,229,255,0.1);
   color: #67E8F9;
 }
 
@@ -832,7 +832,7 @@ button, a, input, select, textarea, [role="button"] {
    Pure CSS: two repeating-linear-gradients + mask, no canvas/DOM. */
 .neural-grid {
   background-image:
-    radial-gradient(circle at 1px 1px, rgba(34,211,238,0.13) 1px, transparent 0),
+    radial-gradient(circle at 1px 1px, rgba(0,229,255,0.13) 1px, transparent 0),
     linear-gradient(rgba(96,165,250,0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(96,165,250,0.045) 1px, transparent 1px);
   background-size: 32px 32px, 56px 56px, 56px 56px;
@@ -852,7 +852,7 @@ button, a, input, select, textarea, [role="button"] {
   height: 1.05em;
   margin-left: 2px;
   vertical-align: text-bottom;
-  background: linear-gradient(180deg, var(--nx-cyan, #22D3EE), #60A5FA);
+  background: linear-gradient(180deg, var(--nx-cyan, #00E5FF), #60A5FA);
   border-radius: 2px;
   animation: ai-caret-blink 0.9s steps(1) infinite;
 }
@@ -862,11 +862,11 @@ button, a, input, select, textarea, [role="button"] {
 .ai-dots { display: inline-flex; align-items: center; gap: 4px; }
 .ai-dots span {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--nx-cyan, #22D3EE);
+  background: var(--nx-cyan, #00E5FF);
   animation: ai-dot-bounce 1.2s ease-in-out infinite;
 }
 .ai-dots span:nth-child(2) { animation-delay: 0.15s; background: #60A5FA; }
-.ai-dots span:nth-child(3) { animation-delay: 0.3s; background: #A78BFA; }
+.ai-dots span:nth-child(3) { animation-delay: 0.3s; background: #8B5CF6; }
 @keyframes ai-dot-bounce {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
   30% { transform: translateY(-5px); opacity: 1; }
@@ -893,7 +893,7 @@ button, a, input, select, textarea, [role="button"] {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34,211,238,0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0,229,255,0.55), transparent);
   animation: terminal-scan 8s linear infinite;
   pointer-events: none;
 }
@@ -912,8 +912,8 @@ button, a, input, select, textarea, [role="button"] {
   border-top-left-radius: 4px;
 }
 .user-chip {
-  background: rgba(34,211,238,0.10);
-  border: 1px solid rgba(34,211,238,0.25);
+  background: rgba(0,229,255,0.10);
+  border: 1px solid rgba(0,229,255,0.25);
   border-radius: 14px;
   border-top-right-radius: 4px;
 }
@@ -939,13 +939,13 @@ button, a, input, select, textarea, [role="button"] {
 
 /* Workflow connector — gradient rail for the agent pipeline steps. */
 .flow-rail {
-  background: linear-gradient(180deg, #22D3EE, #60A5FA 45%, #A78BFA);
+  background: linear-gradient(180deg, #00E5FF, #6366F1 45%, #8B5CF6);
   border-radius: 999px;
   width: 2px;
 }
 /* Active step node — steady glow, no infinite loop. */
 .flow-node-active {
-  box-shadow: 0 0 0 4px rgba(34,211,238,0.15), 0 0 24px rgba(34,211,238,0.35);
+  box-shadow: 0 0 0 4px rgba(0,229,255,0.15), 0 0 24px rgba(0,229,255,0.35);
 }
 
 /* Shimmer sweep for "AI is generating" text — hover-driven like .shimmer. */
@@ -967,4 +967,61 @@ button, a, input, select, textarea, [role="button"] {
 @keyframes msg-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NEURAL OS · HERO PROMPT BAR (src/components/home/AiPromptBar.tsx)
+   Compact one-line terminal above the H1: "nexus ~ <streaming intent>".
+   Glass pill, mono voice (--font-jbmono), electric cyan ring; the live
+   caret reuses .ai-caret from the layer above.
+   ═══════════════════════════════════════════════════════════════ */
+.hero-prompt { display: inline-block; max-width: 100%; }
+.hero-prompt-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: rgba(6, 10, 24, 0.72);
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 0 24px rgba(0,229,255,0.12), 0 0 60px rgba(139,92,246,0.10);
+  font-family: var(--font-jbmono), 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow: hidden;
+}
+.hero-prompt-icon { color: var(--nx-cyan); }
+.hero-prompt-cmd { color: #A78BFA; font-weight: 700; }
+.hero-prompt-sep { color: rgba(232,238,249,0.4); }
+.hero-prompt-text {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  color: #E8EEF9;
+  white-space: nowrap;
+}
+.hero-prompt-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #05060E;
+  background: linear-gradient(135deg, #00E5FF, #8B5CF6);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+/* Light opt-in — the hero keeps the instrument look on a pale panel */
+.light .hero-prompt-inner {
+  background: rgba(255,255,255,0.88);
+  border-color: rgba(139,92,246,0.35);
+  box-shadow: inset 0 0 0 1px rgba(15,23,42,0.04), 0 0 24px rgba(99,102,241,0.15);
+}
+.light .hero-prompt-text { color: #0F172A; }
+.light .hero-prompt-sep { color: rgba(15,23,42,0.45); }
+.light .hero-prompt-cmd { color: #7C3AED; }
+/* Small screens: tighter pill, badge hidden to protect the typing line */
+@media (max-width: 480px) {
+  .hero-prompt-inner { font-size: 11px; padding: 8px 12px; gap: 7px; }
+  .hero-prompt-badge { display: none; }
 }
