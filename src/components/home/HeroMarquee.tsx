@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { prefillHref } from "@/lib/lead-prefill";
 import KineticText from "@/components/KineticText";
 import Hero3D from "@/components/home/Hero3D";
+import AiPromptBar from "@/components/home/AiPromptBar";
 
 // Animated counter component (SSR renders real value; count-up on view; reduced-motion safe)
 function Counter({ value, label }: { value: string; label: string }) {
@@ -177,8 +178,12 @@ export default function HeroMarquee({
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             {s('heroBadge','Available for new projects')}
             <span className="text-slate-300">•</span>
-            <span className="text-cyan-300 font-bold">2026 Ready</span>
+            <span className="text-cyan-300 font-bold">AI-Native Studio</span>
           </span>
+
+          {/* NEURAL OS — streaming AI prompt above the headline (AiPromptBar):
+              types/holds/erases real client intents with a live caret. */}
+          <AiPromptBar className="hero-item hero-d2 mb-5" />
 
           {/* All titles/subtitles stacked in ONE grid cell — height stays constant
               (no layout shift), pure CSS opacity crossfade, no React remount.
