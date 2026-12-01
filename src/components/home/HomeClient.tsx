@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Sparkles, Globe, Palette, TrendingUp, ShoppingCart, Cloud, Wrench, ArrowRight, CheckCircle, Star, Zap, Cpu, Rocket, ArrowUpRight, CreditCard, Calculator, type LucideIcon } from "lucide-react";
 import PaymentLogos from "@/components/home/PaymentLogos";
 import HeroMarquee from "@/components/home/HeroMarquee";
+import AIShowcase from "@/components/home/AIShowcase";
 import QuoteEstimator from "@/components/home/QuoteEstimator";
 import { useCurrency } from "@/lib/currency";
 import { prefillHref } from "@/lib/lead-prefill";
@@ -127,6 +128,9 @@ export default function HomeClient({ initialData }: { initialData: HomeData }) {
             </div>
           </div>
         </div>
+
+        {/* ═══ AI SHOWCASE — auto-playing agent demo + workflow (Neural OS) ═══ */}
+        <AIShowcase />
 
         {/* ═══ SERVICES — SPOTLIGHT BENTO ═══ */}
         <section className="pt-16 sm:pt-20 pb-24 sm:pb-32 mesh-bg relative overflow-hidden">
@@ -352,7 +356,7 @@ export default function HomeClient({ initialData }: { initialData: HomeData }) {
                         {t.logo ? (
                           <img src={t.logo} alt={t.name} width={80} height={40} className="h-10 w-auto object-contain" loading="lazy" />
                         ) : t.avatar ? (
-                          <img src={t.avatar} alt={t.name} width={40} height={40} className="h-10 w-10 rounded-lg object-cover" loading="lazy" />
+                          <img src={t.avatar} alt={t.name} width={40} height={40} className="h-10 h-10 rounded-lg object-cover" loading="lazy" />
                         ) : (
                           <div className="h-10 px-4 rounded-lg bg-white border border-slate-200 flex items-center justify-center">
                             <span className="font-bold text-navy text-sm">{t.company || t.name}</span>
